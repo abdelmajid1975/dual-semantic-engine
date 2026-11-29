@@ -15,7 +15,7 @@ A bilingual (English / Arabic) computational linguistics engine implementing the
 ### 🌐 التشغيل المباشر عبر المتصفح | Live Interactive Web App
 
 Try the engine directly in your browser with instant `EN` / `AR` / `BOTH` language switching, reverse English search, and category browsing:
-👉 **[https://github.io](https://github.io)**
+👉 **(https://abdelmajid1975.github.io/dual-semantic-engine/?v=6)**
 
 ---
 
