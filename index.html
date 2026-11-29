@@ -40,6 +40,8 @@
     <div class="input-box">
       <input type="text" id="rootInput" value="kh-l-q" placeholder="Enter root: e.g. خلق or kh-l-q">
       <button onclick="runAnalysis()">Analyze / تحليل</button>
+<button onclick="randomRoot()" style="background:#1e40af; color:white; border-color:#1e40af;">🎲 عشوائي / Random</button>
+
     </div>
     <div class="lang-btns">
       <button id="btn-EN" class="active" onclick="setLang('EN')">EN</button>
@@ -149,5 +151,14 @@ function runAnalysis() {
 }
 runAnalysis();
 </script>
+<script>
+function randomRoot() {
+  const keys = Object.keys(COMPARATIVE_DB);
+  const randomKey = keys[Math.floor(Math.random() * keys.length)];
+  document.getElementById('rootInput').value = randomKey;
+  runAnalysis();
+}
+</script>
+
 </body>
 </html>
