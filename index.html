@@ -256,20 +256,21 @@ setTimeout(loadCategories, 500);
 
       try {
         const v6Data = engineV6.analyze(inputEl.value);
-        const allCards = document.querySelectorAll('div');
-        for (const card of allCards) {
-          if (card.textContent.includes('W(') && card.textContent.includes('= f(') && card.children.length <= 2) {
-            card.innerHTML = `
-              <div dir="ltr" style="font-family: monospace; font-weight: bold; font-size: 1.05em;">
-                ${v6Data.formula}
-              </div>
-              <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-family: sans-serif; font-size: 0.9em; line-height: 1.6;">
-                <div dir="ltr" style="color: #1e3a8a; margin-bottom: 4px;">${v6Data.narrative.en}</div>
-                <div dir="rtl" style="color: #0f172a; font-weight: 500;">${v6Data.narrative.ar}</div>
-              </div>
-            `;
-            break;
-          }
+        const formulaBoxes = Array.from(document.querySelectorAll('div, pre, code'))
+          .filter(el => el.textContent.includes('W(') && el.textContent.includes('= f('));
+        
+        const targetBox = formulaBoxes[formulaBoxes.length - 1];
+        
+        if (targetBox) {
+          targetBox.innerHTML = `
+            <div dir="ltr" style="font-family: monospace; font-weight: bold; font-size: 1.05em;">
+              ${v6Data.formula}
+            </div>
+            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-family: sans-serif; font-size: 0.9em; line-height: 1.6;">
+              <div dir="ltr" style="color: #1e3a8a; margin-bottom: 4px;">${v6Data.narrative.en}</div>
+              <div dir="rtl" style="color: #0f172a; font-weight: 500;">${v6Data.narrative.ar}</div>
+            </div>
+          `;
         }
       } catch (e) {}
     };
