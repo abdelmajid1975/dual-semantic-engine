@@ -215,95 +215,28 @@ runAnalysis = function() {
 };
 </script>
 <script>
-function randomRoot() {
-  const keys = Object.keys(COMPARATIVE_DB);
-  const randomKey = keys[Math.floor(Math.random() * keys.length)];
-  document.getElementById('rootInput').value = randomKey;
-  runAnalysis();
-}
-
-const originalRunAnalysis = runAnalysis;
-runAnalysis = function() {
-  const inputEl = document.getElementById('rootInput');
-  let query = inputEl.value.trim();
-
-  if (/^[a-zA-Z\s]+$/.test(query) && !query.includes('-') && query.length > 2) {
-    const searchTerm = query.toLowerCase();
-    let matchedRoot = null;
-
-    for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
-      if (data.cog && data.cog.some(c => c.toLowerCase().includes(searchTerm))) {
-        matchedRoot = root;
-        break;
-      }
-    }
-
-    if (!matchedRoot) {
-      for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
-        if (data.sem_en && data.sem_en.toLowerCase().includes(searchTerm)) {
-          matchedRoot = root;
-          break;
-        }
-      }
-    }
-
-    if (matchedRoot) {
-      inputEl.value = matchedRoot;
-      originalRunAnalysis();
-      const out = document.getElementById('outputArea');
-      if (out) {
-        out.insertAdjacentHTML('afterbegin', 
-          `<div style="background:#eff6ff; color:#1e40af; padding:8px 12px; border-radius:8px; margin-bottom:12px; font-size:0.9rem; border:1px solid #bfdbfe; text-align:center;">
-            🔍 <strong>Reverse Search:</strong> "${query}" ➔ <strong>${matchedRoot}</strong>
-          </div>`
-        );
-      }
-      return;
-    }
-  }
-  originalRunAnalysis();
-};
-window.addEventListener('DOMContentLoaded', () => {
+function loadCategories() {
   const select = document.getElementById('categorySelect');
   if (!select || typeof COMPARATIVE_DB === 'undefined') return;
+  if (select.options.length > 1) return;
+
   const categories = {};
   for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
     const label = `${data.cat_ar} | ${data.cat_en}`;
     if (!categories[label]) categories[label] = [];
     categories[label].push(root);
   }
-  const totalRoots = Object.keys(COMPARATIVE_DB).length;
-  select.options[0].text = `📂 تصفح حسب الفئة / Browse Category (${totalRoots})`;
+
   for (const [label, roots] of Object.entries(categories)) {
     const opt = document.createElement('option');
     opt.value = label;
     opt.textContent = `${label} (${roots.length})`;
     select.appendChild(opt);
   }
-});
-
-function filterByCategory() {
-  const select = document.getElementById('categorySelect');
-  const container = document.getElementById('categoryRootsContainer');
-  const selectedLabel = select.value;
-  container.innerHTML = '';
-  if (!selectedLabel) return;
-
-  for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
-    const label = `${data.cat_ar} | ${data.cat_en}`;
-    if (label === selectedLabel) {
-      const btn = document.createElement('button');
-      btn.textContent = root;
-      btn.style.cssText = 'padding: 6px 14px; border-radius: 20px; border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; font-weight: bold; cursor: pointer; font-size: 0.95rem;';
-      btn.onclick = () => {
-        document.getElementById('rootInput').value = root;
-        runAnalysis();
-      };
-      container.appendChild(btn);
-    }
-  }
 }
 
+loadCategories();
+setTimeout(loadCategories, 500);
 </script>
 
 </body>
