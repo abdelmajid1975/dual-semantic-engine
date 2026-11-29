@@ -160,5 +160,49 @@ function randomRoot() {
 }
 </script>
 
+<script>
+const originalRunAnalysis = runAnalysis;
+runAnalysis = function() {
+  const inputEl = document.getElementById('rootInput');
+  let query = inputEl.value.trim();
+
+  if (/^[a-zA-Z\s]+$/.test(query) && !query.includes('-') && query.length > 2) {
+    const searchTerm = query.toLowerCase();
+    let matchedRoot = null;
+
+    for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
+      if (data.cog && data.cog.some(c => c.toLowerCase().includes(searchTerm))) {
+        matchedRoot = root;
+        break;
+      }
+    }
+
+    if (!matchedRoot) {
+      for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
+        if (data.sem_en && data.sem_en.toLowerCase().includes(searchTerm)) {
+          matchedRoot = root;
+          break;
+        }
+      }
+    }
+
+    if (matchedRoot) {
+      inputEl.value = matchedRoot;
+      originalRunAnalysis();
+      const out = document.getElementById('outputArea');
+      if (out) {
+        out.insertAdjacentHTML('afterbegin', 
+          `<div style="background:#eff6ff; color:#1e40af; padding:8px 12px; border-radius:8px; margin-bottom:12px; font-size:0.9rem; border:1px solid #bfdbfe; text-align:center;">
+            🔍 <strong>Reverse Search:</strong> "${query}" ➔ <strong>${matchedRoot}</strong>
+          </div>`
+        );
+      }
+      return;
+    }
+  }
+  originalRunAnalysis();
+};
+</script>
+
 </body>
 </html>
