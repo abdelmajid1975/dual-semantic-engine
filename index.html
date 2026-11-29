@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -31,8 +30,6 @@
   .pos-card h4 { margin: 0 0 6px 0; color: var(--primary); font-size: 0.95rem; }
   .pos-card .sym { display: inline-block; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 6px; }
   .synthesis { background: #fefce8; border: 1px solid #fef08a; padding: 14px; border-radius: 8px; color: #854d0e; font-weight: 500; }
-  
-  /* Comparative IE-Semitic Card Styling */
   .comp-card { background: linear-gradient(to bottom, #ffffff, #f8fafc); border: 1px solid #cbd5e1; border-top: 4px solid var(--primary); border-radius: 12px; padding: 20px; margin-top: 18px; }
   .comp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .comp-header h3 { margin: 0; color: var(--primary); font-size: 1.1rem; }
@@ -43,7 +40,6 @@
   .comp-item span { font-weight: 600; color: var(--text); font-size: 0.98rem; }
   .cognate-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .cognate-tag { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
-
   details summary { cursor: pointer; font-weight: 700; color: var(--primary); padding: 6px 0; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: start; }
@@ -57,7 +53,6 @@
     <h1 id="title">Dual Semantic Generation Model (v5 — 28 Symbols)</h1>
     <p id="subtitle">Computational Visual-Phonetic Engine for Triliteral Roots | محرك التحليل الهندسي والدلالي للجذور الثلاثية</p>
   </header>
-
   <div class="toolbar">
     <div class="input-box">
       <input type="text" id="rootInput" placeholder="Enter root: e.g. خلق or kh-l-q" value="kh-l-q" onkeydown="if(event.key==='Enter') runAnalysis()">
@@ -69,7 +64,6 @@
       <button id="btn-BOTH" onclick="setLang('BOTH')">EN + عربي</button>
     </div>
   </div>
-
   <div class="presets">
     <span id="presetLabel">Quick Examples / أمثلة سريعة:</span>
     <button onclick="testPreset('kh-l-q')">خ ل ق (kh-l-q)</button>
@@ -83,33 +77,267 @@
     <button onclick="testPreset('ṣ-l-b')">ص ل ب (ṣ-l-b)</button>
     <button onclick="testPreset('f-t-n')">ف ت ن (f-t-n)</button>
   </div>
-
   <div id="outputArea"></div>
-
   <div class="card">
     <details>
       <summary id="matrixSummary">Reference Matrix of the 28 Symbols (22 Core + 6 Modulated) | المصفوفة المرجعية للرموز الـ 28</summary>
-      <div style="overflow-x:auto;">
-        <table id="matrixTable"></table>
-      </div>
+      <div style="overflow-x:auto;"><table id="matrixTable"></table></div>
     </details>
   </div>
-
-  <footer>
-    Created by <strong>Abdelmajid Harraf</strong> • Open Source (MIT License) •
-    <a href="https://github.com" target="_blank">GitHub Repository</a>
-  </footer>
+  <footer>Created by <strong>Abdelmajid Harraf</strong> • Open Source (MIT License) • <a href="https://github.com" target="_blank">GitHub Repository</a></footer>
 </div>
-
 <script>
 const MATRIX = {
-  'ا': {en:'ʾ (Alif)', sym:'Ao', ca:'القوة الأولية', ce:'Primary Force', xa:'انفجار طاقي / تأسيس', xe:'Energy burst / initiation', ya:'امتداد عمودي / توكيد', ye:'Vertical extension / emphasis', za:'ثبات مطلق / انتهاء', ze:'Absolute stability / termination'},
-  'أ': {en:'ʾ (Alif)', sym:'Ao', ca:'القوة الأولية', ce:'Primary Force', xa:'انفجار طاقي / تأسيس', xe:'Energy burst / initiation', ya:'امتداد عمودي / توكيد', ye:'Vertical extension / emphasis', za:'ثبات مطلق / انتهاء', ze:'Absolute stability / termination'},
-  'ب': {en:'b (Bāʾ)', sym:'C', ca:'الاحتواء', ce:'Containment', xa:'تأسيس وعاء أو قاعدة', xe:'Founding a vessel / base', ya:'حصر داخلي', ye:'Internal confinement', za:'استقرار وامتلاء', ze:'Stability and fullness'},
-  'ج': {en:'j (Jīm)', sym:'Jg', ca:'الارتفاع والتجميع', ce:'Elevation & Gathering', xa:'إطلاق حركة صاعدة', xe:'Launching upward motion', ya:'تراكم ورفع الكتلة', ye:'Accumulation and mass elevation', za:'علوّ وتجمع كلي', ze:'Height and total gathering'},
-  'د': {en:'d (Dāl)', sym:'Dt', ca:'العبور والتحول', ce:'Passage & Transformation', xa:'فتح مدخل / انتقال', xe:'Opening an entrance / transition', ya:'اجتياز وتغير الحالة', ye:'Crossing and state change', za:'وصول ونفاذ جديد', ze:'Arrival and new penetration'},
-  'ه': {en:'h (Hāʾ)', sym:'He', ca:'التخلخل والتبدد', ce:'Rarefaction & Dissipation', xa:'انبعاث حيوي / اندفاع', xe:'Vital emission / rush', ya:'توسع تدريجي وتفريغ', ye:'Gradual expansion and emptying', za:'خفة وتلاشٍ في الفضاء', ze:'Lightness and dissolution in space'},
-  'و': {en:'w (Wāw)', sym:'Wc', ca:'الربط المرن', ce:'Flexible Binding', xa:'وصل طرفين / علاقة', xe:'Connecting two ends / relation', ya:'تدوير وتوسط وتليين', ye:'Rotation, mediation, and softening', za:'تماسك مستمر والتفاف', ze:'Continuous cohesion and coiling'},
-  'ز': {en:'z (Zāy)', sym:'Zv', ca:'القطع والاهتزاز', ce:'Severing & Vibration', xa:'قطع حاد / دفع سريع', xe:'Sharp cut / rapid push', ya:'تذبذب وانزلاق', ye:'Oscillation and sliding', za:'انفصال تام وتحرر', ze:'Complete separation and release'},
-  'ح': {en:'ḥ (Ḥāʾ)', sym:'B', ca:'الحاجز والعزل', ce:'Boundary & Isolation', xa:'وضع حاجز / عزل', xe:'Placing a barrier / isolation', ya:'تقييد الحركة / ترشيح', ye:'Restricting motion / filtration', za:'إحاطة وحماية', ze:'Enclosure and protection'},
-  'ط': {en:'ṭ (Ṭāʾ)', sym:'Tp', ca:'الدوران والإحاطة', ce:'Rotation & Surrounding', xa:'حركة دائرية / انتشار', xe:'Circular motion / spreading', ya:'لفّ وطيّ واحتواء كامل', ye:'Wrapping, folding, and encapsulation', za:'إحاطة تامة واستدارة', ze:'Complete surrounding and roundness'},
+  'ا': {en:'ʾ', sym:'Ao', ca:'القوة الأولية', ce:'Primary Force', xa:'انفجار طاقي / تأسيس', xe:'Energy burst / initiation', ya:'امتداد عمودي / توكيد', ye:'Vertical extension / emphasis', za:'ثبات مطلق / انتهاء', ze:'Absolute stability / termination'},
+  'أ': {en:'ʾ', sym:'Ao', ca:'القوة الأولية', ce:'Primary Force', xa:'انفجار طاقي / تأسيس', xe:'Energy burst / initiation', ya:'امتداد عمودي / توكيد', ye:'Vertical extension / emphasis', za:'ثبات مطلق / انتهاء', ze:'Absolute stability / termination'},
+  'ب': {en:'b', sym:'C', ca:'الاحتواء', ce:'Containment', xa:'تأسيس وعاء أو قاعدة', xe:'Founding a vessel / base', ya:'حصر داخلي', ye:'Internal confinement', za:'استقرار وامتلاء', ze:'Stability and fullness'},
+  'ج': {en:'j', sym:'Jg', ca:'الارتفاع والتجميع', ce:'Elevation & Gathering', xa:'إطلاق حركة صاعدة', xe:'Launching upward motion', ya:'تراكم ورفع الكتلة', ye:'Accumulation and mass elevation', za:'علوّ وتجمع كلي', ze:'Height and total gathering'},
+  'د': {en:'d', sym:'Dt', ca:'العبور والتحول', ce:'Passage & Transformation', xa:'فتح مدخل / انتقال', xe:'Opening an entrance / transition', ya:'اجتياز وتغير الحالة', ye:'Crossing and state change', za:'وصول ونفاذ جديد', ze:'Arrival and new penetration'},
+  'ه': {en:'h', sym:'He', ca:'التخلخل والتبدد', ce:'Rarefaction & Dissipation', xa:'انبعاث حيوي / اندفاع', xe:'Vital emission / rush', ya:'توسع تدريجي وتفريغ', ye:'Gradual expansion and emptying', za:'خفة وتلاشٍ في الفضاء', ze:'Lightness and dissolution in space'},
+  'و': {en:'w', sym:'Wc', ca:'الربط المرن', ce:'Flexible Binding', xa:'وصل طرفين / علاقة', xe:'Connecting two ends / relation', ya:'تدوير وتوسط وتليين', ye:'Rotation, mediation, and softening', za:'تماسك مستمر والتفاف', ze:'Continuous cohesion and coiling'},
+  'ز': {en:'z', sym:'Zv', ca:'القطع والاهتزاز', ce:'Severing & Vibration', xa:'قطع حاد / دفع سريع', xe:'Sharp cut / rapid push', ya:'تذبذب وانزلاق', ye:'Oscillation and sliding', za:'انفصال تام وتحرر', ze:'Complete separation and release'},
+  'ح': {en:'ḥ', sym:'B', ca:'الحاجز والعزل', ce:'Boundary & Isolation', xa:'وضع حاجز / عزل', xe:'Placing a barrier / isolation', ya:'تقييد الحركة / ترشيح', ye:'Restricting motion / filtration', za:'إحاطة وحماية', ze:'Enclosure and protection'},
+  'ط': {en:'ṭ', sym:'Tp', ca:'الدوران والإحاطة', ce:'Rotation & Surrounding', xa:'حركة دائرية / انتشار', xe:'Circular motion / spreading', ya:'لفّ وطيّ واحتواء كامل', ye:'Wrapping, folding, and encapsulation', za:'إحاطة تامة واستدارة', ze:'Complete surrounding and roundness'},
+  'ي': {en:'y', sym:'Yd', ca:'التوجيه الدقيق', ce:'Precise Direction', xa:'توجيه الطاقة / حيازة', xe:'Directing energy / possession', ya:'امتداد أفقي وتخصيص', ye:'Horizontal extension and specialization', za:'نسبة وبلوغ الهدف', ze:'Attribution and reaching the goal'},
+const COMPARATIVE_DB = {
+  // 1. الجذور الأساسية
+  'خلق': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*kh-l (خ - ل)', pie:'*kʷel- / *kel-', sem_ar:'التشكيل، التقدير، الدوران، الإيجاد', sem_en:'Shaping, turning, bringing into being', rule:'kh ↔ *kʷ / *k | l ↔ *l', cog:['Cycle','Cultivate','Colony','Wheel'] },
+  'حرم': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*ḥ-r (ح - ر)', pie:'*ser- / *kʷer-', sem_ar:'الحفظ، المنع، التقديس، الحصانة', sem_en:'Protecting, guarding, setting apart as sacred', rule:'ḥ ↔ *s / *k | r ↔ *r | m ↔ *m', cog:['Sacred','Sanctuary','Preserve','Serve'] },
+  'كسر': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*k-s (ك - س)', pie:'*sker-', sem_ar:'القطع، الشق، الكسر، الفصل الحاد', sem_en:'Cutting, splitting, breaking sharply', rule:'k ↔ *k | s ↔ *s | r ↔ *r', cog:['Scar','Shear','Score','Scrape','Short'] },
+  'غفر': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*gh-f (غ - ف)', pie:'*kep- / *kel-', sem_ar:'التغطية، الستر، الحجب، الحماية', sem_en:'Covering, concealing, shielding', rule:'gh ↔ *k / *g | f ↔ *p / *v | r ↔ *r/l', cog:['Cover','Cap','Conceal','Cell'] },
+  'ظلم': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*ẓ-l (ظ - ل)', pie:'*dhel- / *tem-', sem_ar:'الظلمة، السواد، الغموض، الجور', sem_en:'Darkness, obscurity, dullness', rule:'ẓ ↔ *dh / *t | l ↔ *l | m ↔ *m', cog:['Dim','Dull','Dark','Shadow'] },
+  'رحم': { cat_ar:'الجذور الأساسية', cat_en:'Core Engine', core:'*r-ḥ (ر - ح)', pie:'*rem- / *reH-', sem_ar:'اللين، الاحتواء، السكون، المودة', sem_en:'Resting, gentleness, sheltering, affection', rule:'r ↔ *r | ḥ ↔ *H | m ↔ *m', cog:['Rest','Room','Calm'] },
+
+  // 2. مصفوفات الجذور الثنائية
+  'جمع': { cat_ar:'مصفوفة ثنائية', cat_en:'Biliteral Matrix', core:'*g-m / *ǵ-m (ج - م)', pie:'*ǵem(e)- / *ǵemh₁-', sem_ar:'الجمع، الضم، الإمساك، التوحيد', sem_en:'Gathering, pressing together, grasping, uniting', rule:'Pharyngeal (*ʿ) → Iteration & abundance', cog:['Greek: gámos','Latin: gener','Sanskrit: jāmātar'] },
+  'جنن': { cat_ar:'مصفوفة ثنائية', cat_en:'Biliteral Matrix', core:'*g-n / *ǵ-n (ج - ن)', pie:'*gen(e)- / *genh₁-', sem_ar:'التوليد، الستر، الاحتواء، النشأة', sem_en:'Generating, protecting, sheltering, nesting', rule:'Gemination (*-n) → Safe enclosure', cog:['Greek: génos','Latin: genus','Gothic: kuni'] },
+  'منن': { cat_ar:'مصفوفة ثنائية', cat_en:'Biliteral Matrix', core:'*m-n / *m̃-n (م - ن)', pie:'*men(e)-', sem_ar:'الإدراك، التقدير، العدّ، التذكر', sem_en:'Cognizing, reckoning, mapping, measuring', rule:'Gemination (*-n) → Allotment & measure', cog:['Greek: ménos','Latin: mens','Sanskrit: manas'] },
+  'جرش': { cat_ar:'مصفوفة ثنائية', cat_en:'Biliteral Matrix', core:'*g-r- (ج - ر)', pie:'*g(e)r-', sem_ar:'الجمع، الجرش، الحصاد، التكتل', sem_en:'Grouping, storing, harvesting, grinding', rule:'Sibilant (*-sh) → Grinding/separation', cog:['Greek: gérōn','Latin: granum','Sanskrit: grāma'] },
+
+  // 3. مصفوفة (ج - ل ↔ *gel-)
+  'جلا': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel-', sem_ar:'الكشف، الإظهار، الإزالة عن السطح', sem_en:'To uncover, reveal, exile', rule:'G (plosive) + L (surface extension)', cog:['Hebrew: Gla','Akkadian: Gulbū'] },
+  'جلو': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel-', sem_ar:'الكشف، الإظهار، الإزالة عن السطح', sem_en:'To uncover, reveal, exile', rule:'G (plosive) + L (surface extension)', cog:['Hebrew: Gla','Akkadian: Gulbū'] },
+  'جلد': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel- (Gelāre)', sem_ar:'التجمد، التصلب، تكون القشرة الخارجية', sem_en:'To freeze, solidify, encrust, tough skin', rule:'Plosive (*-d) → Solidification & crust', cog:['Cool','Chill','Gelato','Congeal','Hebrew: Glīdō'] },
+  'جلط': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel- (*klei-)', sem_ar:'التخثر، التكتل، الكشط والتقشير', sem_en:'To coagulate, clump, scrape, peel', rule:'Emphatic (*-ṭ) → Clotting & scraping', cog:['Clot','Clod','Hebrew: Galaṭ'] },
+  'جلم': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel-', sem_ar:'الجزّ، القطع الحاد، التجريد الكامل', sem_en:'To shear, cut sharply, strip entirely', rule:'Nasal (*-m) → Shearing & mass', cog:['Clip','German: Klumpen','Akkadian: Golmō'] },
+  'جلخ': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel-', sem_ar:'الشحذ، السحل، التعرية والاحتكاك القوي', sem_en:'To sharpen, grind forcefully, erode', rule:'Uvular (*-kh) → Forceful erosion', cog:['Syriac: Glakh','Akkadian: Galaḥu'] },
+  'جلب': { cat_ar:'مصفوفة (ج-ل)', cat_en:'Biliteral (J-L)', core:'J-L / G-L ↔ PIE *gel-', pie:'*gel-', sem_ar:'السوق بقوة، أو تشكل قشرة الجرح الجافة', sem_en:'To drive violently, or form a wound scab', rule:'Labial (*-b) → Surface crust / driving', cog:['Akkadian: Gallabu','Hebrew: Galāb'] },
+
+  // 4. مصفوفة (ص - ل ↔ *skel- / *kel-)
+  'صلب': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *skel- / *kel-', pie:'*skel- / *kel-', sem_ar:'المقاومة الميكانيكية، العمود الفقري الداعم', sem_en:'Mechanical resistance to fracture, osseous framework', rule:'Bāʾ (*-b) → Rigid structural support', cog:['Skeleton','Greek: Skellein','Hebrew: Ṣelac'] },
+  'صلد': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *kal- / *kel-', pie:'*kal- / *kel-', sem_ar:'الكثافة المعدنية القصوى مع نعومة السطح', sem_en:'Extreme mineral density with smooth texture', rule:'Dāl (*-d) → Absolute mineral hardness', cog:['PIE *kal-'] },
+  'صلت': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *skel-', pie:'*skel- (*skali-)', sem_ar:'الاختراق الحاد والاستلال السريع (سيف صَلْت)', sem_en:'Sharp penetration or swift withdrawal', rule:'Tāʾ (*-t) → Kinetic incisiveness', cog:['Old Norse: Skilja','PGmc: *skali-'] },
+  'صلع': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *kal- / *kel-', pie:'*kal- / *kel-', sem_ar:'انكشاف الرأس وملوسته كسطح الصخرة الجرداء', sem_en:'Alopecia (baldness), smooth gleaming surface', rule:'ʿAyn (*-ʿ) → Exposed smooth surface', cog:['Latin: Calvus'] },
+  'صلف': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *kal- / *kel-', pie:'*kal- / *kel-', sem_ar:'قساوة الأرض وعدم إنباتها، والجفاف العاطفي', sem_en:'Mineral compactness, emotional dryness, callousness', rule:'Fāʾ (*-f) → Callousness & sterility', cog:['Callous','Latin: Callus','Old Breton: Kalet'] },
+  'صلق': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *skel-', pie:'*skel-', sem_ar:'الاحتكاك العنيف وانبعاث صوت معدني حاد', sem_en:'Violent friction, piercing metallic sound', rule:'Qāf (*-q) → Sharp metallic impact', cog:['PIE *skel-'] },
+  'صلم': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *skel-', pie:'*skel-', sem_ar:'البتر التام أو القطع المستأصل بأداة حادة', sem_en:'Total amputation or clean severing', rule:'Mīm (*-m) → Clean severing / splitting', cog:['Scale','Shell','Slice'] },
+  'صلل': { cat_ar:'مصفوفة (ص-ل)', cat_en:'Biliteral (Ṣ-L)', core:'Ṣ-L ↔ PIE *skel-', pie:'*skel-', sem_ar:'الرنين المعدني لتصادم الأجسام اليابسة الجافة', sem_en:'Metallic clanking of solid, dry objects', rule:'Gemination (*-l) → Dryness & resonance', cog:['PIE *skel-'] },
+
+  // 5. مصفوفة (ب - ر ↔ *P/B + R)
+  'برز': { cat_ar:'مصفوفة (ب-ر)', cat_en:'Biliteral (B-R)', core:'B-R (ب - ر) ↔ PIE *P/B + R', pie:'*bhar- / *bher-', sem_ar:'الظهور فوق السطح، النتوء الحاد، البروز المادي', sem_en:'To emerge above a surface, protrude, sharp projection', rule:'Bilabial /b/ + Trill /r/ + Zāy → Protrusion', cog:['Beard','Bristle','PGmc: *barzaz','Sanskrit: bhṛṣṭiḥ','Russian: borodá'] },
+  'برج': { cat_ar:'ثنائي ومكاني', cat_en:'Biliteral & Toponymic', core:'B-R (ب - ر) ↔ PIE *P/B + R', pie:'*bher- / *bhergh-', sem_ar:'الارتفاع، الحصن المرتفع، برج المراقبة الحجري', sem_en:'Fortified elevated settlement, tower, pointed summit', rule:'Exact match B-R-G/J → -bury / -burgh / fastigium', cog:['Canterbury','Viborg','Park','Latin: fastigium','Old Norse: Borg'] },
+  'برع': { cat_ar:'مصفوفة (ب-ر)', cat_en:'Biliteral (B-R)', core:'B-R (ب - ر) ↔ PIE *per-', pie:'*per- (forward / front)', sem_ar:'التقدم، التفوق، الارتفاع والتميز', sem_en:'To excel, rise above, move forward', rule:'B-R ↔ *per- (forward/above)', cog:['First','German: Fürst'] },
+  'برق': { cat_ar:'مصفوفة (ب-ر)', cat_en:'Biliteral (B-R)', core:'B-R (ب - ر) ↔ PIE *bhreg-', pie:'*bhreg- / *bherəg-', sem_ar:'الانبثاق المفاجئ للضوء، اللمعان، الشق', sem_en:'To flash, shine, burst forth', rule:'b ↔ *bh | r ↔ *r | q ↔ *g / *k', cog:['Bright','Blink','Flash','Break'] },
+  'برأ': { cat_ar:'مصفوفة (ب-ر)', cat_en:'Biliteral (B-R)', core:'B-R (ب - ر) ↔ PIE *bhreg-', pie:'*bhreg- (to break / split)', sem_ar:'الانفصال، الخلوص، التحرر من العيب أو الالتزام', sem_en:'To become free, cleared, separated', rule:'B-R ↔ *bhreg- (separation)', cog:['Break','Free'] },
+
+  // 6. الجذر الأثري (*rʷaḏ) ومورفيم الجمع (*-m)
+  'رزز': { cat_ar:'الجذر الأثري *rʷaḏ', cat_en:'Proto-Root *rʷaḏ', core:'*(r-z) [Delabialization + Assibilation]', pie:'*wreh₂d- [Segmentation + Occlusion]', sem_ar:'الغرز في الأرض، التثبيت بقوة، الأصل والجذر', sem_en:'To drive in, fix firmly, root', rule:'*rʷaḏ → Semitic *(r-z) ↔ PIE *wreh₂d-', cog:['Root','Latin: rādīx','Greek: rhiza','Germanic: *wrōts'] },
+  'رزم': { cat_ar:'توازي مورفيمي (*-m)', cat_en:'Morphemic Parallelism', core:'*(r-z) + Nasal Collective (*-m)', pie:'*wreh₂d- + *-mṇ (> -ōma)', sem_ar:'التحول من التثبيت الفردي إلى الجمع والتكتل في حزمة متماسكة', sem_en:'[Anchoring Root] + [Nasal Collective Morpheme *-m]', rule:'Fused 3rd radical *-m ↔ Greek suffix -ōma', cog:['Greek: rhizōma','French: rame','English: ream'] },
+  // 8. معجم النواة الثنائية (ف - ر / *p-r-)
+  'فرأ': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-ʾ', pie:'*per- (separation)', sem_ar:'الانفصال عن الاستئناس والانطلاق في البرية', sem_en:'Separating from domestication to roam freely', rule:'F-R + Hamza (*-ʾ)', cog:['Hebrew: pereʾ','Akkadian: parā'] },
+  'فرث': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-t', pie:'*per-', sem_ar:'شق الكرش أو الوعاء ونثر ما بداخله', sem_en:'Splitting open a vessel and scattering contents', rule:'F-R + Thāʾ (*-th)', cog:['Hebrew: peret','Geʾez: farata'] },
+  'فرج': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-g', pie:'*per-', sem_ar:'المباعدة بين شيئين متلاصقين لإحداث ممر أو سعة', sem_en:'Parting adjacent sides to create a gap or relief', rule:'F-R + Jīm (*-j)', cog:['Geʾez: faraga','Tigre: färaga'] },
+  'فرد': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-d', pie:'*per- (Part)', sem_ar:'عزل وحدة مفردة لتبقى وحيدة متميزة (الفَرْد)', sem_en:'Isolating a single unit so it stands alone', rule:'F-R + Dāl (*-d)', cog:['Part','Hebrew: pārad','Geʾez: farada'] },
+  'فرر': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-z', pie:'*per-', sem_ar:'الانفصال السريع والهروب بعيداً عن الجماعة', sem_en:'Rapid physical separation and fleeing swiftly', rule:'Rāʾ Gemination (*-r)', cog:['Hebrew: pārar','Akkadian: parāru'] },
+  'فرز': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-z', pie:'*per-', sem_ar:'تنحية الأشياء وتصنيفها وتمييزها عن الخليط', sem_en:'Setting distinct items aside and sorting', rule:'F-R + Zāy (*-z)', cog:['Hebrew: pāraz','Akkadian: parāz'] },
+  'فرس': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-ss', pie:'*per-', sem_ar:'تمزيق الفريسة مادياً أو اختراق الظواهر بالبصيرة', sem_en:'Tearing apart physically, or piercing with insight', rule:'F-R + Sīn (*-s)', cog:['Akkadian: parāsu','Hebrew: pāraz'] },
+  'فرش': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-s', pie:'*per- (Spread)', sem_ar:'بسط الطبقات ونشرها على مساحة واسعة (الفِراش)', sem_en:'Unfolding layers and spreading across a surface', rule:'F-R + Shīn (*-sh)', cog:['Spread','Hebrew: pāraz','Aramaic: pāraz'] },
+  'فرض': { cat_ar:'معجم (ف-ر) وبحري', cat_en:'F-R & Maritime', core:'F-R (ف - ر) / *p-r-sʾ', pie:'*per- (Ford / Fjord)', sem_ar:'الحزّ العميق والالتزام، أو المرفأ الصالح للملاحة (الفُرْضَة)', sem_en:'Notching deeply into law, or navigable harbor', rule:'Stable F-R & Ḍ → D (Fjord / Ford)', cog:['Fjord','Ford','Wexford','Waterford','Stavanger'] },
+  'فرط': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-t', pie:'*per-', sem_ar:'الانفلات من العقد وتجاوز الحد (الإفراط)', sem_en:'Breaking loose from a cluster, leading to excess', rule:'F-R + Ṭāʾ (*-ṭ)', cog:['Hebrew: pārat','Aramaic: paraj'] },
+  'فرع': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-ʿ', pie:'*per-', sem_ar:'التشعب من الجذع الرئيسي والعلو فوق الأصل (الفَرْع)', sem_en:'Branching off from a main trunk and rising', rule:'F-R + ʿAyn (*-ʿ)', cog:['Hebrew: pārat','Akkadian: perʾu'] },
+  'فرغ': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-g', pie:'*per-', sem_ar:'إخلاء الإناء من محتواه وتركه خالياً (الفراغ)', sem_en:'Separating contents from a vessel, leaving empty', rule:'F-R + Ghayn (*-gh)', cog:['Geʾez: foragha','Syriac: parag'] },
+  'فرق': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-q', pie:'*per-', sem_ar:'الفصل التام والتمييز الواضح بين كيانين (الفُرقان)', sem_en:'Cleaving apart and distinguishing two entities', rule:'F-R + Qāf (*-q)', cog:['Hebrew: pārag','Aramaic: parag'] },
+  'فرك': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-k', pie:'*per-', sem_ar:'تفتيت الأجزاء المتماسكة وفصل القشر عن الحب بالدلك', sem_en:'Crumbling cohesive parts and separating husk', rule:'F-R + Kāf (*-k)', cog:['Hebrew: pārak','Akkadian: parāku'] },
+  'فرم': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-a', pie:'*per-', sem_ar:'تقطيع الكتلة المتماسكة إلى أجزاء دقيقة جداً (الفَرْم)', sem_en:'Cutting a cohesive mass into finely minced parts', rule:'F-R + Mīm (*-m)', cog:['Hebrew: pāram','Syriac: param'] },
+  'فرن': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-n', pie:'*per-', sem_ar:'فصل الأرغفة وخبزها في الموقد (الفُرْن)', sem_en:'Separating broad loaves and baking in a hearth', rule:'F-R + Nūn (*-n)', cog:['Aramaic: parnā','Amazigh: Fr-n'] },
+  'فره': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-h', pie:'*per-', sem_ar:'التميز بالنشاط والحيوية والمهارة والبراعة (الفراهة)', sem_en:'Standing out through agility, liveliness, and skill', rule:'F-R + Hāʾ (*-h)', cog:['Hebrew: pārah','Geʾez: farha'] },
+  'فري': { cat_ar:'معجم (ف-ر)', cat_en:'F-R Lexicon', core:'F-R (ف - ر) / *p-r-y', pie:'*per-', sem_ar:'القطع الدقيق لصنع الشيء أو تمزيق الحقيقة بالاختلاق', sem_en:'Cutting precisely to craft, or tearing truth', rule:'F-R + Yāʾ (*-y)', cog:['Hebrew: pārah','Syriac: para'] },
+
+  // 9. المعجم الطبي والنفسي والصحي والأنثروبولوجي
+  'علل': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*ʿ-l (ع - ل)', pie:'Ill (English)', sem_ar:'المرض، الاعتلال، الضعف', sem_en:'Illness, sickness, ailment', rule:'ʿ-l-l ↔ Ill', cog:['Ill'] },
+  'سقم': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*s-q (س - ق)', pie:'Sick (English)', sem_ar:'السقم، المرض، اعتلال الجسد', sem_en:'Sickness, physical ailment', rule:'S-Q-M ↔ S-K', cog:['Sick'] },
+  'أخخ': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*ʾ-kh (أ - خ)', pie:'-ache (English)', sem_ar:'التعبير الصوتي عن الألم والوجع', sem_en:'Expression of pain, physical ache', rule:'ʾ-Kh ↔ -ache', cog:['-ache','Ache'] },
+  'مرض': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*m-r (م - ر)', pie:'Malade (French)', sem_ar:'المرض، فساد المزاج والصحة', sem_en:'Illness, disease', rule:'M-R-Ḍ ↔ M-L-D (R↔L liquid shift)', cog:['French: Malade','Malady'] },
+  'صبر': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*ṣ-b (ص - ب)', pie:'Suffer (English)', sem_ar:'التحمل، الجلد، مكابدة الألم', sem_en:'Endurance, enduring suffering', rule:'Ṣ-B-R ↔ S-F-R (B↔F labial shift)', cog:['Suffer'] },
+  'قرس': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*q-r (ق - ر)', pie:'Crise (French) / Crisis', sem_ar:'الألم القارس والشدة الحادة', sem_en:'Bitter agony, acute crisis', rule:'Q-R-S ↔ C-R-S', cog:['Crisis','French: Crise'] },
+  'جرح': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*j-r (ج - ر)', pie:'Chirurgie (French) / Surgery', sem_ar:'الشق، القطع، التداوي بالجراحة', sem_en:'Cutting, wounding, healing by surgical cut', rule:'J-R-Ḥ ↔ Ch-R-G', cog:['Surgery','French: Chirurgie'] },
+  'حيل': { cat_ar:'الصحة والقوة', cat_en:'Health & Wholeness', core:'*ḥ-l (ح - ل)', pie:'*kéh₂ilos (PGmc *hailijaną)', sem_ar:'القوة، تمام الحال، العافية المتكاملة', sem_en:'Wholeness, strength, sound mind and body', rule:'Ḥ-Y-L ↔ H-L', cog:['Heal','Health','Whole'] },
+  'غمم': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*gh-m (غ - م)', pie:'Coma (English/French)', sem_ar:'التغطية على العقل، الغشيان، الكرب', sem_en:'Anguish, distress, loss of consciousness', rule:'Gh-M-M ↔ C-M', cog:['Coma'] },
+  'أزم': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*ʾ-z (أ - ز)', pie:'Asthma (English)', sem_ar:'الضيق، الشدة، ضيق النفس', sem_en:'Distress, constriction, breathing difficulty', rule:'ʾ-Z-M ↔ A-S-M', cog:['Asthma'] },
+  'صون': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*ṣ-n (ص - ن)', pie:'Soin (French)', sem_ar:'العناية، الحفظ، الوقاية الصحية', sem_en:'Care that preserves health', rule:'Ṣ-W-N ↔ S-N', cog:['French: Soin'] },
+  'قرر': { cat_ar:'معجم طبي', cat_en:'Medical Lexicon', core:'*q-r (ق - ر)', pie:'Care (English)', sem_ar:'السكون، الطمأنينة، الهدوء بالعناية', sem_en:'Finding peace and calm through care', rule:'Q-R-R ↔ C-R', cog:['Care'] },
+  'فتن': { cat_ar:'نفسي ودلالي', cat_en:'Psychological', core:'*f-t (ف - ت)', pie:'Latin: fascināre', sem_ar:'السحر، الجذب، الإعجاب الشديد، الابتلاء', sem_en:'To enchant, charm, bewitch, captivate', rule:'F-T-N ↔ F-S-C-N', cog:['Fascinate','French: fasciner'] },
+  'فدي': { cat_ar:'أنثروبولوجي', cat_en:'Anthropological', core:'*f-d (ف - د)', pie:'*pā- (Germanic: fōdjan)', sem_ar:'الإنقاذ، الفداء، التعويض، وحفظ النفس بالإطعام', sem_en:'Rescue, ransom, compensation, feeding, preservation', rule:'F-D-Y ↔ F-D-J', cog:['Feed','Food','Old Norse: fœða'] },
+
+  // 10. المعجم الطوبونيمي والملاحي والرعوي والقرآني والعام
+  'بأر': { cat_ar:'لاحقة مكانية', cat_en:'Toponymic Suffix', core:'*b-r (ب - ر)', pie:'Old Norse: Býr (-by)', sem_ar:'التجمع السكاني حول آبار المياه المحفورة ثم القرية', sem_en:'Villages clustered around water wells → settlement', rule:'Stability of B-R', cog:['Beersheba','Derby (UK)','Brøndby (DK)','Ribe'] },
+  'كفر': { cat_ar:'لاحقة مكانية', cat_en:'Toponymic Suffix', core:'*k-f (ك - ف)', pie:'Campus / Cumb (Camp / -combe)', sem_ar:'الوادي الساحلي المحمي أو الحقل الزراعي المسوّر', sem_en:'Sheltered valley, hollow, or enclosed agrarian field', rule:'K/C correspondence & labial shift F ↔ M/P', cog:['Fécamp (FR)','Ilfracombe (UK)','Camp'] },
+  'دير': { cat_ar:'لاحقة مكانية', cat_en:'Toponymic Suffix', core:'*d-r (د - ر)', pie:'Djúr / Doire (Der- / Derry)', sem_ar:'المجمع المسوّر، حظيرة الماشية، أو الملاذ المنعزل', sem_en:'Fenced compound, livestock pen, or isolated shelter', rule:'Alignment of D-R', cog:['Derry (IE)','Derby (UK)'] },
+  'حمي': { cat_ar:'لاحقة مكانية', cat_en:'Toponymic Suffix', core:'*ḥ-m (ح - م)', pie:'Hām / Heim (-ham)', sem_ar:'المسكن المحمي أو الحمى المصون', sem_en:'Protected dwelling or inviolable homestead', rule:'Pharyngeal-to-glottal shift (Ḥ → H)', cog:['Birmingham (UK)','Nottingham (UK)','Home'] },
+  'فجج': { cat_ar:'معجم بحري', cat_en:'Maritime Lexicon', core:'*f-j (ف - ج)', pie:'Old Norse: Vík (Wick / Vík)', sem_ar:'الممر البحري الضيق، الخليج الصغير، أو المرفأ المحمي', sem_en:'Narrow coastal inlet, sea pass, or sheltered cove', rule:'Labial shift (F → V/W) & J → K', cog:['Lerwick (Scotland)','Viking'] },
+  'صخر': { cat_ar:'معجم بحري', cat_en:'Maritime Lexicon', core:'*ṣ-kh (ص - خ)', pie:'Old Norse: Sker (Skerry)', sem_ar:'الشعاب الصخرية الساحلية والجزر الصخرية الصغيرة', sem_en:'Coastal rocky reefs and sea stacks', rule:'Emphatic Ṣ → S & uvular Kh → K', cog:['Skerries (Ireland)'] },
+  'حبل': { cat_ar:'معجم بحري', cat_en:'Maritime Lexicon', core:'*ḥ-b (ح - ب)', pie:'Kapall / Capulum (Cable)', sem_ar:'حبال الإرساء البحرية الثقيلة', sem_en:'Heavy nautical mooring ropes', rule:'Shift of pharyngeal Ḥ → K/C', cog:['Cable'] },
+  'أرض': { cat_ar:'معجم زراعي', cat_en:'Agricultural Lexicon', core:'*ʾ-r (أ - ر)', pie:'*er- (Jörð / Eorþe)', sem_ar:'التربة الصالحة للزراعة واليابسة', sem_en:'Arable soil and terrestrial landmass', rule:'Consonantal alignment (R-Ḍ / R-Th)', cog:['Earth','German: Erde','Dutch: Aarde'] },
+  'ثور': { cat_ar:'معجم رعوي', cat_en:'Pastoral Lexicon', core:'*th-r (ث - ر)', pie:'Þjórr / Steor (Steer)', sem_ar:'الذكر البالغ من البقر المستخدم في الحراثة', sem_en:'Mature male bovine utilized for plowing', rule:'Exact alignment of Th/Þ, W, and R', cog:['Steer','Taurus'] },
+  'جدي': { cat_ar:'معجم رعوي', cat_en:'Pastoral Lexicon', core:'*j-d (ج - د)', pie:'Old Norse: Kið (Kid)', sem_ar:'صغير الماعز', sem_en:'Young goat', rule:'Velar K ↔ J & Ð ↔ D', cog:['Kid'] },
+  'بعل': { cat_ar:'معجم رعوي', cat_en:'Pastoral Lexicon', core:'*b-l (ب - ل)', pie:'Old Norse: Boli (Bull)', sem_ar:'الذكر المهيمن ورمز الخصوبة', sem_en:'Dominant male / fertility deity', rule:'Stable B-L', cog:['Bull'] },
+  'جبل': { cat_ar:'مركز الانتشار', cat_en:'Origin Hub', core:'*j-b (ج - ب)', pie:'Byblos (Maritime Hub G-B-L)', sem_ar:'الميناء المتوسطي الرئيسي ونقطة الانطلاق البحرية غرباً', sem_en:'Major Eastern Mediterranean port & departure point', rule:'G-B-L consonantal skeleton', cog:['Byblos / Jbeil (Lebanon)'] },
+  'قرن': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*q-r (ق - ر)', pie:'*ker-n-', sem_ar:'النتوء، الرأس، الصلابة، الاقتران', sem_en:'Horn, head, top, projection', rule:'q ↔ *k → h | r ↔ *r | n ↔ *n', cog:['Horn','Crown','Corner','Unicorn','Kernel'] },
+  'قطع': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*q-ṭ (ق - ط)', pie:'*kert- / *sek-', sem_ar:'القطع، البتر، الفصل', sem_en:'Cutting, severing, dividing', rule:'q ↔ *k | ṭ ↔ *t', cog:['Cut','Curtail','Short','Section'] },
+  'موت': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*m-t (م - ت)', pie:'*mer- / *mṛ-to-', sem_ar:'الموت، الفناء، السكون التام', sem_en:'Death, dying, mortality', rule:'m ↔ *m | t ↔ *t', cog:['Mortal','Murder','Mortuary','Immortal'] },
+  'ولد': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*w-l (و - ل)', pie:'*wel- / *al-', sem_ar:'النمو، التكاثر، الولادة، النشأة', sem_en:'Growing, nourishing, giving birth', rule:'w ↔ *w | l ↔ *l | d ↔ *d / *t', cog:['Adult','Old','World'] },
+  'عين': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*ʿ-n (ع - ن)', pie:'*okʷ-', sem_ar:'البصر، العين، الرؤية، الجوهر', sem_en:'Eye, seeing, perception', rule:'ʿ ↔ *o / *H | n ↔ *n', cog:['Eye','Ocular','Optic','Window'] },
+  'كتب': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*k-t (ك - ت)', pie:'*gerbh- / *skribh-', sem_ar:'النقش، الحزّ، التجميع، الكتابة', sem_en:'Scratching, carving, inscribing', rule:'k ↔ *g / *k | t ↔ *d / *t | b ↔ *bh', cog:['Carve','Scribe','Script','Graph'] },
+  'سمع': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*s-m (س - م)', pie:'*k̑leu- / *sem-', sem_ar:'الإدراك الصوتي، الإنصات، الجمع', sem_en:'Hearing, listening, perceiving sound', rule:'s ↔ *s / *k̑ | m ↔ *m', cog:['Sound','Listen','Loud'] },
+  'نفس': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*n-f (ن - ف)', pie:'*pneu- / *anə-', sem_ar:'التنفس، الريح، الروح، الحياة', sem_en:'Breathing, wind, spirit, soul', rule:'n ↔ *n | f ↔ *p | s ↔ *s', cog:['Pneuma','Pneumatic','Animate','Animal'] },
+  'حبب': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*ḥ-b (ح - ب)', pie:'*leubh- / *kap-', sem_ar:'الميل، الرغبة، الاحتواء، المحبة', sem_en:'Desiring, loving, holding dear', rule:'ḥ ↔ *H / *k | b ↔ *bh / *p', cog:['Love','Belief','Libido','Have'] },
+  'طرق': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*ṭ-r (ط - ر)', pie:'*ter- / *trā-', sem_ar:'العبور، الاختراق، الطرق، المسار', sem_en:'Crossing over, piercing, path', rule:'ṭ ↔ *t | r ↔ *r | q ↔ *k', cog:['Track','Through','Trail','Travel'] },
+  'ملأ': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*m-l (م - ل)', pie:'*pelə-', sem_ar:'الامتلاء، الكثرة، الإتمام', sem_en:'Filling, abundance, fullness', rule:'m ↔ *p / *m | l ↔ *l', cog:['Full','Fill','Plenty','Complete','Plus'] },
+  'بني': { cat_ar:'مقارنة عامة', cat_en:'General Comparative', core:'*b-n (ب - ن)', pie:'*bheuə-', sem_ar:'الوجود، النمو، التشييد، البناء', sem_en:'Being, growing, dwelling, building', rule:'b ↔ *bh | n ↔ *n', cog:['Build','Be','Bower','Neighbor'] },
+  'سبب': { cat_ar:'معجم قرآني', cat_en:'Quranic Lexicon', core:'*s-b (س - ب)', pie:'Quranic: أَسْبَابَ السَّمَاوَاتِ (40:36-37)', sem_ar:'الأبواب، الطرق، المعابر الموصلة إلى الغاية', sem_en:'Gates, doors, or pathways leading to a destination', rule:'Classical Quranic Semantics', cog:['Surah Ghafir (40:36–37)'] },
+  'صرح': { cat_ar:'معجم قرآني', cat_en:'Quranic Lexicon', core:'*ṣ-r (ص - ر)', pie:'Quranic: ابْنِ لِي صَرْحًا (40:36)', sem_ar:'القصر الشاهق أو الصرح المعماري المرتفع في السماء', sem_en:'A towering palace or monumental structure reaching high', rule:'Classical Quranic Semantics', cog:['Surah Ghafir (40:36)'] },
+  'تبب': { cat_ar:'معجم قرآني', cat_en:'Quranic Lexicon', core:'*t-b (ت - ب)', pie:'Quranic: إِلَّا فِي تَبَابٍ (40:37)', sem_ar:'الخسران التام، الهلاك، البوار، وضياع المسعى', sem_en:'Utter loss, destruction, and complete failure', rule:'Classical Quranic Semantics', cog:['Surah Ghafir (40:37)'] }
+};
+const PIE_FALLBACK_MAP = { 'ا':'*H₁/*e', 'أ':'*H₁/*e', 'ب':'*b/*bh', 'ت':'*t/*d', 'ث':'*t', 'ج':'*g/*gʷ', 'ح':'*H₂/*k', 'خ':'*k/*kʷ', 'د':'*d/*dh', 'ذ':'*dh', 'ر':'*r', 'ز':'*s/*g̑', 'س':'*s', 'ش':'*sk/*k̑', 'ص':'*s/*ts', 'ض':'*d/*dh', 'ط':'*t', 'ظ':'*dh/*t', 'ع':'*H₃/*o', 'غ':'*g/*gh', 'ف':'*p/*bh', 'ق':'*k/*kʷ', 'ك':'*k/*g', 'ل':'*l', 'م':'*m', 'ن':'*n', 'ه':'*H₁/*s', 'و':'*w', 'ي':'*y' };
+
+const EXTENSION_LAWS = {
+  'ر': { ar: 'مائع (Liquid) ← التكرار والاستمرارية', en: 'Liquid (*-r) → Iteration & continuity' },
+  'ل': { ar: 'مائع (Liquid) ← الامتداد والتغطية السطحية', en: 'Liquid (*-l) → Surface extension & coverage' },
+  'م': { ar: 'مورفيم أنفي (*-m) ← الجمع والتكتل والضم', en: 'Nasal Collective (*-m) → Gathering & compaction' },
+  'ن': { ar: 'أنفي (Nasal) ← الثبات والاحتواء في العمق', en: 'Nasal (*-n) → Stability & inner containment' },
+  'ب': { ar: 'انفجاري شفوي ← الصلابة والحسم البنيوي', en: 'Labial Plosive (*-b) → Structural rigidity' },
+  'ت': { ar: 'انفجاري ← القطع الحاد واللحظية', en: 'Plosive (*-t) → Sharp cut & punctuality' },
+  'د': { ar: 'انفجاري ← الكثافة والإغلاق التام', en: 'Plosive (*-d) → Density & complete closure' },
+  'ك': { ar: 'انفجاري ← التفتيت أو الشدة', en: 'Plosive (*-k) → Fragmenting or intensity' },
+  'ق': { ar: 'انفجاري لهوي ← الحسم والعمق', en: 'Uvular (*-q) → Decisiveness & depth' },
+  'س': { ar: 'صفيري ← الانتشار والتشتت', en: 'Sibilant (*-s) → Dispersion & diffusion' },
+  'ز': { ar: 'صفيري ← الفصل والتمييز', en: 'Sibilant (*-z) → Separation & distinction' }
+};
+
+const TMAP = {'kh':'خ','th':'ث','dh':'ذ','sh':'ش','gh':'غ','ʾ':'أ',"'":'أ','a':'ا','b':'ب','j':'ج','d':'د','h':'ه','w':'و','z':'ز','ḥ':'ح','ṭ':'ط','y':'ي','k':'ك','l':'ل','m':'م','n':'ن','s':'س','ʿ':'ع','f':'ف','ṣ':'ص','q':'ق','r':'ر','t':'ت','ḍ':'ض','ẓ':'ظ'};
+let currentLang = 'EN';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.dir = (lang === 'AR') ? 'rtl' : 'ltr';
+  ['EN','AR','BOTH'].forEach(l => document.getElementById('btn-'+l).classList.toggle('active', l === lang));
+  runAnalysis();
+}
+
+function testPreset(val) {
+  document.getElementById('rootInput').value = val;
+  runAnalysis();
+}
+
+function parseRoot(str) {
+  let s = str.trim().toLowerCase().replace(/[-\s]/g, '');
+  let chars = [...s];
+  if (chars.every(c => MATRIX[c])) return chars;
+  let res = [];
+  for (let i = 0; i < s.length; i++) {
+    if (i + 1 < s.length && TMAP[s.slice(i, i+2)]) { res.push(TMAP[s.slice(i, i+2)]); i++; }
+    else if (TMAP[s[i]]) { res.push(TMAP[s[i]]); }
+  }
+  return res;
+}
+
+function getAlpha(c1, c2, c3) {
+  let arr = [c1, c2, c3];
+  if (c1 === 'خ') return {short:"B'", en:"B' (Barrier Rupture): Outward penetration and hollowing.", ar:"B' (انكسار الحاجز): حالة نفاذ وتخلخل نتيجة اختراق الحاجز الأولي."};
+  if (c1 === 'ح') {
+    if (c2 === c3 || !arr.includes('ر')) return {short:"α = 0", en:"α = 0 (Thermal Friction): Barrier adheres directly to matter without separator.", ar:"α = 0 (احتكاك حراري): التصاق الحاجز بالمادة دون فاصل امتداد."};
+    return {short:"α = -1", en:"α = -1 (Confinement & Solidification): Leading barrier blocks extension.", ar:"α = -1 (انغلاق وتصلب): سيطرة الحاجز في الموقع الأول ومنع الامتداد."};
+  }
+  if (arr.includes('ر') && arr.includes('ح') && arr.indexOf('ر') < arr.indexOf('ح')) {
+    return {short:"α = +1", en:"α = +1 (Openness & Flow): Extension precedes barrier, producing fluidity.", ar:"α = +1 (انفتاح وتدفق): سبق الامتداد للحاجز يولد الليونة والسريان."};
+  }
+  return {short:"α = +1", en:"α = +1 (Free Flow): Unrestricted flow due to absence of leading barrier.", ar:"α = +1 (تدفق حر): حالة تدفق طبيعي لغياب الحاجز المانع في الصدارة."};
+}
+
+function getComparativeData(chars) {
+  const joined = chars.join('');
+  const altJoined = joined.replace(/^ا/, 'أ');
+  const [c1, c2, c3] = chars;
+  const lat1 = MATRIX[c1].en;
+  const lat2 = MATRIX[c2].en;
+  const lat3 = MATRIX[c3].en;
+  const ext = EXTENSION_LAWS[c3] || { ar: 'تخصيص دلالي حسب مخرج الحرف الثالث', en: 'Semantic specialization via 3rd consonant' };
+  const match = COMPARATIVE_DB[joined] || COMPARATIVE_DB[altJoined];
+  if (match) return { ...match, ext };
+  return {
+    cat_ar: 'إسقاط صوتي آلي', cat_en: 'Algorithmic Projection',
+    core: '*' + lat1 + '-' + lat2 + ' (' + c1 + ' - ' + c2 + ')',
+    pie: '*' + PIE_FALLBACK_MAP[c1] + '-' + PIE_FALLBACK_MAP[c2] + '-' + PIE_FALLBACK_MAP[c3] + '-',
+    sem_ar: 'إسقاط صوتي مقارن بناءً على قوانين التناظر الصوتي ومخارج الحروف',
+    sem_en: 'Algorithmic phonetic projection based on consonant correspondence laws',
+    rule: lat1 + ' ↔ ' + PIE_FALLBACK_MAP[c1] + ' | ' + lat2 + ' ↔ ' + PIE_FALLBACK_MAP[c2] + ' | ' + lat3 + ' ↔ ' + PIE_FALLBACK_MAP[c3],
+    cog: ['Algorithmic Comparative Projection'], ext
+  };
+}
+
+function renderComparativeCard(comp) {
+  const tagsHtml = comp.cog.map(item => '<span class="cognate-tag">' + item + '</span>').join('');
+  let titleText = currentLang === 'AR' ? 'طبقة المقارنة الهندو-أوروبية والجذر الثنائي' : (currentLang === 'EN' ? 'Indo-European & Biliteral Comparative Layer' : 'Comparative Layer | المقارنة الهندو-أوروبية');
+  let badgeText = currentLang === 'AR' ? comp.cat_ar : (currentLang === 'EN' ? comp.cat_en : comp.cat_en + ' | ' + comp.cat_ar);
+  let bodyHtml = '';
+  if (currentLang === 'EN' || currentLang === 'BOTH') {
+    bodyHtml += '<div class="comp-grid" dir="ltr" style="text-align:left;"><div class="comp-item"><strong>1. Biconsonantal Core</strong><span>' + comp.core + '</span></div><div class="comp-item"><strong>2. Proto-Indo-European (PIE)</strong><span style="color:var(--primary);">' + comp.pie + '</span></div><div class="comp-item"><strong>3. Root-Extension Law (Z)</strong><span>' + comp.ext.en + '</span></div></div><p dir="ltr" style="text-align:left; margin:6px 0;"><strong>Shared Semantic Core:</strong> ' + comp.sem_en + '</p><p dir="ltr" style="text-align:left; margin:6px 0; font-size:0.9rem; color:var(--muted);"><strong>Phonetic Alignment:</strong> <code>' + comp.rule + '</code></p>';
+  }
+  if (currentLang === 'BOTH') bodyHtml += '<hr style="margin:14px 0; border:0; border-top:1px dashed #cbd5e1;">';
+  if (currentLang === 'AR' || currentLang === 'BOTH') {
+    bodyHtml += '<div class="comp-grid" dir="rtl" style="text-align:right;"><div class="comp-item"><strong>1. النواة الثنائية المشتركة</strong><span dir="ltr">' + comp.core + '</span></div><div class="comp-item"><strong>2. الجذر الهندو-أوروبي الأولي (PIE)</strong><span dir="ltr" style="color:var(--primary);">' + comp.pie + '</span></div><div class="comp-item"><strong>3. قانون التمدد الصوتي للحرف الثالث</strong><span>' + comp.ext.ar + '</span></div></div><p dir="rtl" style="text-align:right; margin:6px 0;"><strong>النواة الدلالية المشتركة:</strong> ' + comp.sem_ar + '</p><p dir="rtl" style="text-align:right; margin:6px 0; font-size:0.9rem; color:var(--muted);"><strong>التناظر الصوتي:</strong> <code dir="ltr">' + comp.rule + '</code></p>';
+  }
+  const cogLabel = currentLang === 'AR' ? 'المشتقات والنظائر المقارنة:' : (currentLang === 'EN' ? 'Comparative Cognates & Derivatives:' : 'Comparative Cognates | المشتقات والنظائر:');
+  bodyHtml += '<div style="margin-top:10px;"><strong style="font-size:0.9rem; color:var(--primary);">' + cogLabel + '</strong><div class="cognate-tags" dir="ltr">' + tagsHtml + '</div></div>';
+  return '<div class="comp-card"><div class="comp-header"><h3>🌐 ' + titleText + '</h3><span class="comp-badge">' + badgeText + '</span></div>' + bodyHtml + '</div>';
+}
+
+function runAnalysis() {
+  const chars = parseRoot(document.getElementById('rootInput').value);
+  const out = document.getElementById('outputArea');
+  if (chars.length !== 3) {
+    out.innerHTML = '<div class="card" style="color:#b91c1c;">Please enter a valid 3-letter root (e.g., خلق or kh-l-q). / يرجى إدخال جذر ثلاثي صحيح.</div>';
+    return;
+  }
+  const [c1, c2, c3] = chars;
+  const [d1, d2, d3] = [MATRIX[c1], MATRIX[c2], MATRIX[c3]];
+  const alpha = getAlpha(c1, c2, c3);
+  const eq = 'W(' + d1.en + '-' + d2.en + '-' + d3.en + ' / ' + c1 + '-' + c2 + '-' + c3 + ') = f( ' + d1.sym + ' ⊕ ' + d2.sym + ' ⊕ [' + alpha.short + ' · ' + d3.sym + '] )';
+  const compData = getComparativeData(chars);
+  let html = '<div class="card"><div class="eq-banner">' + eq + '</div>';
+  if (currentLang === 'EN' || currentLang === 'BOTH') {
+    html += '<div class="alpha-box"><strong>Physical State:</strong> ' + alpha.en + '</div><div class="grid-3"><div class="pos-card"><span class="sym">' + d1.sym + '</span><h4>1. Agent (X): ' + d1.en + '</h4><p>' + d1.xe + '<br><small><em>[' + d1.ce + ']</em></small></p></div><div class="pos-card"><span class="sym">' + d2.sym + '</span><h4>2. Mechanism (Y): ' + d2.en + '</h4><p>' + d2.ye + '<br><small><em>[' + d2.ce + ']</em></small></p></div><div class="pos-card"><span class="sym">' + d3.sym + '</span><h4>3. Outcome (Z): ' + d3.en + '</h4><p>' + d3.ze + '<br><small><em>[' + d3.ce + ']</em></small></p></div></div><div class="synthesis"><strong>Synthesized Meaning:</strong> The event initiates with <em>' + d1.xe.toLowerCase() + '</em>, is processed via <em>' + d2.ye.toLowerCase() + '</em>, and stabilizes into <em>' + d3.ze.toLowerCase() + '</em>.</div>';
+  }
+  if (currentLang === 'BOTH') html += '<hr style="margin:22px 0; border:0; border-top:1px dashed #cbd5e1;">';
+  if (currentLang === 'AR' || currentLang === 'BOTH') {
+    html += '<div dir="rtl" style="text-align:right;"><div class="alpha-box"><strong>الحالة الفيزيائية:</strong> ' + alpha.ar + '</div><div class="grid-3"><div class="pos-card"><span class="sym">' + d1.sym + '</span><h4>1. الفاعل (X): ' + c1 + ' (' + d1.en + ')</h4><p>' + d1.xa + '<br><small><em>[' + d1.ca + ']</em></small></p></div><div class="pos-card"><span class="sym">' + d2.sym + '</span><h4>2. الآلية (Y): ' + c2 + ' (' + d2.en + ')</h4><p>' + d2.ya + '<br><small><em>[' + d2.ca + ']</em></small></p></div><div class="pos-card"><span class="sym">' + d3.sym + '</span><h4>3. النتيجة (Z): ' + c3 + ' (' + d3.en + ')</h4><p>' + d3.za + '<br><small><em>[' + d3.ca + ']</em></small></p></div></div><div class="synthesis"><strong>التركيب الدلالي الكلي:</strong> يبدأ الحدث بـ <em>' + d1.xa + '</em>، وتتم معالجته عبر <em>' + d2.ya + '</em>، لينتهي إلى حالة <em>' + d3.za + '</em>.</div></div>';
+  }
+  html += renderComparativeCard(compData) + '</div>';
+  out.innerHTML = html;
+}
+
+function buildMatrixTable() {
+  const keys = Object.keys(MATRIX).filter(k => k !== 'أ');
+  let rows = '<tr><th>#</th><th>Letter</th><th>Symbol</th><th>Constant Value (EN / AR)</th><th>X (Agent)</th><th>Y (Mechanism)</th><th>Z (Outcome)</th></tr>';
+  keys.forEach((k, idx) => {
+    const d = MATRIX[k];
+    rows += '<tr><td>' + (idx+1) + '</td><td><strong>' + k + '</strong> (' + d.en + ')</td><td><code>' + d.sym + '</code></td><td>' + d.ce + ' / ' + d.ca + '</td><td>' + d.xe + '<br>' + d.xa + '</td><td>' + d.ye + '<br>' + d.ya + '</td><td>' + d.ze + '<br>' + d.za + '</td></tr>';
+  });
+  document.getElementById('matrixTable').innerHTML = rows;
+}
+
+buildMatrixTable();
+runAnalysis();
+</script>
+</body>
+</html>
