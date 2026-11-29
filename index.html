@@ -242,39 +242,40 @@ setTimeout(loadCategories, 500);
 <script src="VisualPhoneticEngine_v6.js"></script>
 
 <script>
-  (function() {
-    const engineV6 = new VisualPhoneticEngine();
-    const previousRunAnalysis = window.runAnalysis;
+(function() {
+const engineV6 = new VisualPhoneticEngine();
+let isUpdating = false;
 
-    window.runAnalysis = function() {
-      if (typeof previousRunAnalysis === 'function') {
-        previousRunAnalysis();
-      }
+function injectV6() {
+if (isUpdating) return;
+const inputEl = document.querySelector('input[type="text"], textarea');
+if (!inputEl || !inputEl.value.trim()) return;
 
-      const inputEl = document.querySelector('input[type="text"], textarea');
-      if (!inputEl || !inputEl.value.trim()) return;
+const formulaBoxes = Array.from(document.querySelectorAll('div, pre, code'))
+.filter(el => el.textContent.includes('W(') && el.textContent.includes('= f(') && !el.dataset.v6Done);
 
-      try {
-        const v6Data = engineV6.analyze(inputEl.value);
-        const formulaBoxes = Array.from(document.querySelectorAll('div, pre, code'))
-          .filter(el => el.textContent.includes('W(') && el.textContent.includes('= f('));
-        
-        const targetBox = formulaBoxes[formulaBoxes.length - 1];
-        
-        if (targetBox) {
-          targetBox.innerHTML = `
-            <div dir="ltr" style="font-family: monospace; font-weight: bold; font-size: 1.05em;">
-              ${v6Data.formula}
-            </div>
-            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-family: sans-serif; font-size: 0.9em; line-height: 1.6;">
-              <div dir="ltr" style="color: #1e3a8a; margin-bottom: 4px;">${v6Data.narrative.en}</div>
-              <div dir="rtl" style="color: #0f172a; font-weight: 500;">${v6Data.narrative.ar}</div>
-            </div>
-          `;
-        }
-      } catch (e) {}
-    };
-  })();
+const targetBox = formulaBoxes[formulaBoxes.length - 1];
+if (!targetBox) return;
+
+try {
+const v6Data = engineV6.analyze(inputEl.value);
+isUpdating = true;
+targetBox.dataset.v6Done = "true";
+targetBox.innerHTML = &lt;div dir="ltr" style="font-family: monospace; font-weight: bold; font-size: 1.05em;"&gt; ${v6Data.formula}
+</div>
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-family: sans-serif; font-size: 0.9em; line-height: 1.6;">
+<div dir="ltr" style="color: #1e3a8a; margin-bottom: 4px;">${v6Data.narrative.en}&lt;/div&gt; &lt;div dir="rtl" style="color: #0f172a; font-weight: 500;"&gt;${v6Data.narrative.ar}&lt;/div&gt; &lt;/div&gt;;
+} catch (e) {
+} finally {
+setTimeout(() => { isUpdating = false; }, 50);
+}
+}
+
+const observer = new MutationObserver(() => injectV6());
+observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+setTimeout(injectV6, 300);
+})();
 </script>
 
 </body>
