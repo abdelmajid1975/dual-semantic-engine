@@ -52,6 +52,13 @@
     </div>
   </div>
   <div class="presets">
+    <div style="margin: 12px 0; text-align: center;">
+        <select id="categorySelect" onchange="filterByCategory()" style="width: 100%; max-width: 420px; padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 0.95rem; font-weight: bold; cursor: pointer;">
+            <option value="">📂 تصفح الجذور حسب الفئة / Browse by Category (169)</option>
+        </select>
+        <div id="categoryRootsContainer" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px;"></div>
+    </div>
+
     <span>Examples:</span>
     <button onclick="testPreset('kh-l-q')">خ ل ق</button>
     <button onclick="testPreset('gh-f-r')">غ ف ر</button>
@@ -256,6 +263,47 @@ runAnalysis = function() {
   }
   originalRunAnalysis();
 };
+window.addEventListener('DOMContentLoaded', () => {
+  const select = document.getElementById('categorySelect');
+  if (!select || typeof COMPARATIVE_DB === 'undefined') return;
+  const categories = {};
+  for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
+    const label = `${data.cat_ar} | ${data.cat_en}`;
+    if (!categories[label]) categories[label] = [];
+    categories[label].push(root);
+  }
+  const totalRoots = Object.keys(COMPARATIVE_DB).length;
+  select.options[0].text = `📂 تصفح حسب الفئة / Browse Category (${totalRoots})`;
+  for (const [label, roots] of Object.entries(categories)) {
+    const opt = document.createElement('option');
+    opt.value = label;
+    opt.textContent = `${label} (${roots.length})`;
+    select.appendChild(opt);
+  }
+});
+
+function filterByCategory() {
+  const select = document.getElementById('categorySelect');
+  const container = document.getElementById('categoryRootsContainer');
+  const selectedLabel = select.value;
+  container.innerHTML = '';
+  if (!selectedLabel) return;
+
+  for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
+    const label = `${data.cat_ar} | ${data.cat_en}`;
+    if (label === selectedLabel) {
+      const btn = document.createElement('button');
+      btn.textContent = root;
+      btn.style.cssText = 'padding: 6px 14px; border-radius: 20px; border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; font-weight: bold; cursor: pointer; font-size: 0.95rem;';
+      btn.onclick = () => {
+        document.getElementById('rootInput').value = root;
+        runAnalysis();
+      };
+      container.appendChild(btn);
+    }
+  }
+}
+
 </script>
 
 </body>
