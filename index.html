@@ -277,6 +277,31 @@ observer.observe(document.body, { childList: true, subtree: true, characterData:
 setTimeout(injectV6, 300);
 })();
 </script>
+<script>
+function filterByCategory() {
+const select = document.getElementById('categorySelect');
+const container = document.getElementById('categoryRootsContainer');
+if (!select || !container || typeof COMPARATIVE_DB === 'undefined') return;
+
+const selectedLabel = select.value;
+container.innerHTML = '';
+if (!selectedLabel) return;
+
+for (const [root, data] of Object.entries(COMPARATIVE_DB)) {
+const label = ${data.cat_ar} | ${data.cat_en};
+if (label === selectedLabel) {
+const btn = document.createElement('button');
+btn.textContent = root;
+btn.style.cssText = 'padding: 6px 14px; border-radius: 20px; border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; font-weight: bold; cursor: pointer; font-size: 0.95rem;';
+btn.onclick = () => {
+document.getElementById('rootInput').value = root;
+runAnalysis();
+};
+container.appendChild(btn);
+}
+}
+}
+</script>
 
 </body>
 </html>
