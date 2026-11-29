@@ -35,14 +35,16 @@
   <header>
     <h1>Dual Semantic Generation Model (v5 — 28 Symbols)</h1>
     <p>Computational Visual-Phonetic Engine | محرك التحليل الهندسي والدلالي للجذور الثلاثية</p>
-  </header>
-  <div class="toolbar">
-    <div class="input-box">
-      <input type="text" id="rootInput" value="kh-l-q" placeholder="Enter root: e.g. خلق or kh-l-q">
-      <button onclick="runAnalysis()">Analyze / تحليل</button>
-<button onclick="randomRoot()" style="background:#1e40af; color:white; border-color:#1e40af;">🎲 عشوائي / Random</button>
+  </header><div class="toolbar">
 
+      <div class="input-box">
+        <input type="text" id="rootInput" value="kh-l-q" placeholder="Enter root: e.g. خلق or kh-l-q">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+            <button onclick="runAnalysis()">Analyze / تحليل</button>
+            <button onclick="randomRoot()" style="background:#1e40af; color:white; border-color:#1e40af;">🎲 عشوائي / Random</button>
+        </div>
     </div>
+
     <div class="lang-btns">
       <button id="btn-EN" class="active" onclick="setLang('EN')">EN</button>
       <button id="btn-AR" onclick="setLang('AR')">عربي</button>
