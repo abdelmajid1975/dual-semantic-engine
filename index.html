@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -30,6 +31,19 @@
   .pos-card h4 { margin: 0 0 6px 0; color: var(--primary); font-size: 0.95rem; }
   .pos-card .sym { display: inline-block; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 6px; }
   .synthesis { background: #fefce8; border: 1px solid #fef08a; padding: 14px; border-radius: 8px; color: #854d0e; font-weight: 500; }
+  
+  /* Comparative IE-Semitic Card Styling */
+  .comp-card { background: linear-gradient(to bottom, #ffffff, #f8fafc); border: 1px solid #cbd5e1; border-top: 4px solid var(--primary); border-radius: 12px; padding: 20px; margin-top: 18px; }
+  .comp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .comp-header h3 { margin: 0; color: var(--primary); font-size: 1.1rem; }
+  .comp-badge { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .comp-item { background: #f1f5f9; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .comp-item strong { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+  .comp-item span { font-weight: 600; color: var(--text); font-size: 0.98rem; }
+  .cognate-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cognate-tag { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+
   details summary { cursor: pointer; font-weight: 700; color: var(--primary); padding: 6px 0; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: start; }
@@ -46,7 +60,7 @@
 
   <div class="toolbar">
     <div class="input-box">
-      <input type="text" id="rootInput" placeholder="Enter root: e.g. خلق or kh-l-q" value="kh-l-q">
+      <input type="text" id="rootInput" placeholder="Enter root: e.g. خلق or kh-l-q" value="kh-l-q" onkeydown="if(event.key==='Enter') runAnalysis()">
       <button onclick="runAnalysis()" id="analyzeBtn">Analyze / تحليل</button>
     </div>
     <div class="lang-btns">
@@ -64,6 +78,10 @@
     <button onclick="testPreset('ḥ-r-m')">ح ر م (ḥ-r-m)</button>
     <button onclick="testPreset('r-ḥ-m')">ر ح م (r-ḥ-m)</button>
     <button onclick="testPreset('ẓ-l-m')">ظ ل م (ẓ-l-m)</button>
+    <button onclick="testPreset('r-z-m')">ر ز م (r-z-m)</button>
+    <button onclick="testPreset('b-r-z')">ب ر ز (b-r-z)</button>
+    <button onclick="testPreset('ṣ-l-b')">ص ل ب (ṣ-l-b)</button>
+    <button onclick="testPreset('f-t-n')">ف ت ن (f-t-n)</button>
   </div>
 
   <div id="outputArea"></div>
@@ -79,7 +97,7 @@
 
   <footer>
     Created by <strong>Abdelmajid Harraf</strong> • Open Source (MIT License) •
-    <a href="https://github.com/abdelmajid1975/dual-semantic-engine" target="_blank">GitHub Repository</a>
+    <a href="https://github.com" target="_blank">GitHub Repository</a>
   </footer>
 </div>
 
@@ -95,117 +113,3 @@ const MATRIX = {
   'ز': {en:'z (Zāy)', sym:'Zv', ca:'القطع والاهتزاز', ce:'Severing & Vibration', xa:'قطع حاد / دفع سريع', xe:'Sharp cut / rapid push', ya:'تذبذب وانزلاق', ye:'Oscillation and sliding', za:'انفصال تام وتحرر', ze:'Complete separation and release'},
   'ح': {en:'ḥ (Ḥāʾ)', sym:'B', ca:'الحاجز والعزل', ce:'Boundary & Isolation', xa:'وضع حاجز / عزل', xe:'Placing a barrier / isolation', ya:'تقييد الحركة / ترشيح', ye:'Restricting motion / filtration', za:'إحاطة وحماية', ze:'Enclosure and protection'},
   'ط': {en:'ṭ (Ṭāʾ)', sym:'Tp', ca:'الدوران والإحاطة', ce:'Rotation & Surrounding', xa:'حركة دائرية / انتشار', xe:'Circular motion / spreading', ya:'لفّ وطيّ واحتواء كامل', ye:'Wrapping, folding, and encapsulation', za:'إحاطة تامة واستدارة', ze:'Complete surrounding and roundness'},
-  'ي': {en:'y (Yāʾ)', sym:'Yd', ca:'التوجيه الدقيق', ce:'Precise Direction', xa:'توجيه الطاقة / حيازة', xe:'Directing energy / possession', ya:'امتداد أفقي وتخصيص', ye:'Horizontal extension and specialization', za:'نسبة وبلوغ الهدف', ze:'Attribution and reaching the goal'},
-  'ك': {en:'k (Kāf)', sym:'Ak', ca:'التشكيل والفعل', ce:'Shaping & Action', xa:'ممارسة فعل مادي', xe:'Exercising physical action', ya:'إمساك وتغطية وتشكيل', ye:'Grasping, covering, and shaping', za:'إتمام وإحكام', ze:'Completion and mastery'},
-  'ل': {en:'l (Lām)', sym:'L', ca:'التوجيه والربط', ce:'Guidance & Linking', xa:'قيادة مسار نحو هدف', xe:'Leading a path toward a goal', ya:'التفاف وربط الأطراف', ye:'Wrapping around and connecting', za:'خضوع وبلوغ النهاية', ze:'Submission and reaching the end'},
-  'م': {en:'m (Mīm)', sym:'F', ca:'السيولة والمادة', ce:'Fluidity & Matter', xa:'تدفق وانبعاث مادي', xe:'Flow and material emission', ya:'ذوبان وامتزاج', ye:'Dissolution and blending', za:'تراكم وعمق', ze:'Accumulation and depth'},
-  'ن': {en:'n (Nūn)', sym:'N', ca:'التدفق الحركي', ce:'Kinetic Flow', xa:'اندفاع حيوي داخل وسط', xe:'Vital impulse within a medium', ya:'تغلغل واختراق وتكاثر', ye:'Permeation, penetration, and proliferation', za:'استقرار في العمق', ze:'Stability in depth'},
-  'س': {en:'s (Sīn)', sym:'S', ca:'التثبيت والقطع', ce:'Fixation & Cutting', xa:'تثبيت / شق مسار', xe:'Fixing / carving a path', ya:'تدرج وتمشيط وفصل', ye:'Gradation, combing, and separating', za:'استقرار ونعومة', ze:'Stability and smoothness'},
-  'ع': {en:'ʿ (ʿAyn)', sym:'Po', ca:'الانبثاق والظهور', ce:'Emergence & Sprouting', xa:'تفجير منبع / تأسيس أصل', xe:'Bursting a source / founding an origin', ya:'استخراج الخفي للظاهر', ye:'Extracting the hidden to the apparent', za:'تحديد ووضوح تام', ze:'Determination and full clarity'},
-  'ف': {en:'f (Fāʾ)', sym:'Fp', ca:'الفتح والفصل', ce:'Opening & Separation', xa:'فتح فجوة / انفجار أولي', xe:'Opening a gap / primary explosion', ya:'شقّ وفصل ونفخ', ye:'Splitting, separating, and blowing', za:'انكشاف وانفصال', ze:'Exposure and detachment'},
-  'ص': {en:'ṣ (Ṣād)', sym:'Sp', ca:'الجذب والانتقاء', ce:'Attraction & Selection', xa:'تصويب دقيق / إمساك', xe:'Precise aiming / grasping', ya:'تنقية وتصلب وضغط', ye:'Purification, hardening, and compression', za:'صفاء ووضوح وظفر', ze:'Purity, clarity, and triumph'},
-  'ق': {en:'q (Qāf)', sym:'Qc', ca:'التركيز والعمق', ce:'Concentration & Depth', xa:'تجميع الطاقة في بؤرة', xe:'Gathering energy in a focus', ya:'ضغط شديد وتثبيت', ye:'Intense pressure and stabilization', za:'إحكام وعمق أقصى', ze:'Mastery and ultimate depth'},
-  'ر': {en:'r (Rāʾ)', sym:'E', ca:'الامتداد', ce:'Extension', xa:'انطلاق من القمة', xe:'Launching from the summit', ya:'تكرار وتتابع الحركة', ye:'Repetition and succession of motion', za:'وصول وانتشار', ze:'Reaching and spreading'},
-  'ش': {en:'sh (Shīn)', sym:'Sh', ca:'التشتت والتفرع', ce:'Dispersion & Branching', xa:'تفتيت وبث الأشعة', xe:'Fragmenting / broadcasting rays', ya:'طحن وتوزيع متفرع', ye:'Grinding and branched dispersion', za:'تبعثر وتغلغل دقيق', ze:'Scattering and fine permeation'},
-  'ت': {en:'t (Tāʾ)', sym:'Tx', ca:'الحسم والختم', ce:'Decisiveness & Sealing', xa:'تحديد حدّ / قطع', xe:'Defining a boundary / cutting', ya:'تثبيت وتكرار منتظم', ye:'Fixing and regular repetition', za:'إغلاق ونهاية وملكية', ze:'Closure, end, and ownership'},
-  'ث': {en:'th (Thāʾ)', sym:"Tx'", ca:'التجزئة والانتشار اللطيف', ce:'Fragmentation & Soft Dispersion', xa:'بعثرة وتفتيت أولي', xe:'Initial scattering and breaking apart', ya:'تغلغل وتوزيع في المسام', ye:'Fine permeation and porous distribution', za:'استقرار منتشر', ze:'Diffused stability'},
-  'خ': {en:'kh (Khāʾ)', sym:"B'", ca:'الاختراق والاحتكاك الخشن', ce:'Breaching & Rough Friction', xa:'إحداث فجوة في الحاجز', xe:'Piercing a gap in the barrier', ya:'كشط وتفريغ داخلي', ye:'Scraping and internal hollowing', za:'خلوّ ونفاذ للخارج', ze:'Emptiness and outward penetration'},
-  'ذ': {en:'dh (Dhāl)', sym:"Dt'", ca:'النفاذ الدقيق والانسياب', ce:'Subtle Penetration & Flow', xa:'انبعاث دقيق أو إشارة', xe:'Fine emission or subtle signal', ya:'ذوبان وسريان في الوسط', ye:'Dissolution and smooth streaming', za:'تلاشٍ وانقياد تام', ze:'Dissipation and total submission'},
-  'ض': {en:'ḍ (Ḍād)', sym:"Sp'", ca:'الضغط والامتلاء الجانبي', ce:'Lateral Pressure & Fullness', xa:'اندفاع بقوة وضغط', xe:'Forceful, heavy forward thrust', ya:'عصر وتمدد ثقيل', ye:'Compressing and dense expansion', za:'إحكام وترسّخ قوي', ze:'Firm impact and deep consolidation'},
-  'ظ': {en:'ẓ (Ẓāʾ)', sym:"Tp'", ca:'الإحاطة البارزة والعلوّ', ce:'Elevated Surrounding & Prominence', xa:'بروز يغطي المساحة', xe:'Prominent rise covering a surface', ya:'تظليل وحجب كثيف', ye:'Dense shadowing and veiling', za:'ظهور جليّ أو ستر', ze:'Clear emergence or total cover'},
-  'غ': {en:'gh (Ghayn)', sym:"Po'", ca:'الاحتجاب والفيض العميق', ce:'Veiling & Deep Submersion', xa:'تغطية للمصدر أو انبثاق خفي', xe:'Covering a source or hidden emergence', ya:'تغييم وغمر غير مرئي', ye:'Clouding and invisible immersion', za:'اختفاء وعمق تام', ze:'Concealment and total depth'}
-};
-
-const TMAP = {'kh':'خ','th':'ث','dh':'ذ','sh':'ش','gh':'غ','a':'ا','b':'ب','j':'ج','d':'د','h':'ه','w':'و','z':'ز','ḥ':'ح','ṭ':'ط','y':'ي','k':'ك','l':'ل','m':'م','n':'ن','s':'س','ʿ':'ع','f':'ف','ṣ':'ص','q':'ق','r':'ر','t':'ت','ḍ':'ض','ẓ':'ظ'};
-let currentLang = 'EN';
-
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.dir = (lang === 'AR') ? 'rtl' : 'ltr';
-  ['EN','AR','BOTH'].forEach(l => document.getElementById('btn-'+l).classList.toggle('active', l === lang));
-  runAnalysis();
-}
-
-function testPreset(val) {
-  document.getElementById('rootInput').value = val;
-  runAnalysis();
-}
-
-function parseRoot(str) {
-  let s = str.trim().toLowerCase().replace(/[-\s]/g, '');
-  let chars = [...s];
-  if (chars.every(c => MATRIX[c])) return chars;
-  let res = [];
-  for (let i = 0; i < s.length; i++) {
-    if (i + 1 < s.length && TMAP[s.slice(i, i+2)]) { res.push(TMAP[s.slice(i, i+2)]); i++; }
-    else if (TMAP[s[i]]) { res.push(TMAP[s[i]]); }
-  }
-  return res;
-}
-
-function getAlpha(c1, c2, c3) {
-  let arr = [c1, c2, c3];
-  if (c1 === 'خ') return {short:"B'", en:"B' (Barrier Rupture): Outward penetration and hollowing.", ar:"B' (انكسار الحاجز): حالة نفاذ وتخلخل نتيجة اختراق الحاجز الأولي."};
-  if (c1 === 'ح') {
-    if (c2 === c3 || !arr.includes('ر')) return {short:"α = 0", en:"α = 0 (Thermal Friction): Barrier adheres directly to matter without separator.", ar:"α = 0 (احتكاك حراري): التصاق الحاجز بالمادة دون فاصل امتداد."};
-    return {short:"α = -1", en:"α = -1 (Confinement & Solidification): Leading barrier blocks extension.", ar:"α = -1 (انغلاق وتصلب): سيطرة الحاجز في الموقع الأول ومنع الامتداد."};
-  }
-  if (arr.includes('ر') && arr.includes('ح') && arr.indexOf('ر') < arr.indexOf('ح')) {
-    return {short:"α = +1", en:"α = +1 (Openness & Flow): Extension precedes barrier, producing fluidity.", ar:"α = +1 (انفتاح وتدفق): سبق الامتداد للحاجز يولد الليونة والسريان."};
-  }
-  return {short:"α = +1", en:"α = +1 (Free Flow): Unrestricted flow due to absence of leading barrier.", ar:"α = +1 (تدفق حر): حالة تدفق طبيعي لغياب الحاجز المانع في الصدارة."};
-}
-
-function runAnalysis() {
-  const chars = parseRoot(document.getElementById('rootInput').value);
-  const out = document.getElementById('outputArea');
-  if (chars.length !== 3) {
-    out.innerHTML = `<div class="card" style="color:#b91c1c;">Please enter a valid 3-letter root (e.g., خلق or kh-l-q). / يرجى إدخال جذر ثلاثي صحيح.</div>`;
-    return;
-  }
-  const [c1, c2, c3] = chars;
-  const [d1, d2, d3] = [MATRIX[c1], MATRIX[c2], MATRIX[c3]];
-  const alpha = getAlpha(c1, c2, c3);
-  const tr = `${d1.en.split(' ')}-${d2.en.split(' ')}-${d3.en.split(' ')}`;
-  const eq = `W(${tr} / ${c1}-${c2}-${c3}) = f( ${d1.sym} ⊕ ${d2.sym} ⊕ [${alpha.short} · ${d3.sym}] )`;
-
-  let html = `<div class="card"><div class="eq-banner">${eq}</div>`;
-  if (currentLang === 'EN' || currentLang === 'BOTH') {
-    html += `<div class="alpha-box"><strong>Physical State:</strong> ${alpha.en}</div>
-    <div class="grid-3">
-      <div class="pos-card"><span class="sym">${d1.sym}</span><h4>1. Agent (X): ${d1.en}</h4><p>${d1.xe}<br><small><em>[${d1.ce}]</em></small></p></div>
-      <div class="pos-card"><span class="sym">${d2.sym}</span><h4>2. Mechanism (Y): ${d2.en}</h4><p>${d2.ye}<br><small><em>[${d2.ce}]</em></small></p></div>
-      <div class="pos-card"><span class="sym">${d3.sym}</span><h4>3. Outcome (Z): ${d3.en}</h4><p>${d3.ze}<br><small><em>[${d3.ce}]</em></small></p></div>
-    </div>
-    <div class="synthesis"><strong>Synthesized Meaning:</strong> The event initiates with <em>${d1.xe.toLowerCase()}</em>, is processed via <em>${d2.ye.toLowerCase()}</em>, and stabilizes into <em>${d3.ze.toLowerCase()}</em>.</div>`;
-  }
-  if (currentLang === 'BOTH') html += `<hr style="margin:22px 0; border:0; border-top:1px dashed #cbd5e1;">`;
-  if (currentLang === 'AR' || currentLang === 'BOTH') {
-    html += `<div dir="rtl" style="text-align:right;">
-    <div class="alpha-box"><strong>الحالة الفيزيائية:</strong> ${alpha.ar}</div>
-    <div class="grid-3">
-      <div class="pos-card"><span class="sym">${d1.sym}</span><h4>1. الفاعل (X): ${c1} (${d1.en})</h4><p>${d1.xa}<br><small><em>[${d1.ca}]</em></small></p></div>
-      <div class="pos-card"><span class="sym">${d2.sym}</span><h4>2. الآلية (Y): ${c2} (${d2.en})</h4><p>${d2.ya}<br><small><em>[${d2.ca}]</em></small></p></div>
-      <div class="pos-card"><span class="sym">${d3.sym}</span><h4>3. النتيجة (Z): ${c3} (${d3.en})</h4><p>${d3.za}<br><small><em>[${d3.ca}]</em></small></p></div>
-    </div>
-    <div class="synthesis"><strong>التركيب الدلالي الكلي:</strong> يبدأ الحدث بـ <em>${d1.xa}</em>، وتتم معالجته عبر <em>${d2.ya}</em>، لينتهي إلى حالة <em>${d3.za}</em>.</div></div>`;
-  }
-  html += `</div>`;
-  out.innerHTML = html;
-}
-
-function buildMatrixTable() {
-  const keys = Object.keys(MATRIX).filter(k => k !== 'أ');
-  let rows = `<tr><th>#</th><th>Letter</th><th>Symbol</th><th>Constant Value (EN / AR)</th><th>X (Agent)</th><th>Y (Mechanism)</th><th>Z (Outcome)</th></tr>`;
-  keys.forEach((k, idx) => {
-    const d = MATRIX[k];
-    rows += `<tr><td>${idx+1}</td><td><strong>${k}</strong> (${d.en})</td><td><code>${d.sym}</code></td><td>${d.ce} / ${d.ca}</td><td>${d.xe}<br>${d.xa}</td><td>${d.ye}<br>${d.ya}</td><td>${d.ze}<br>${d.za}</td></tr>`;
-  });
-  document.getElementById('matrixTable').innerHTML = rows;
-}
-
-buildMatrixTable();
-runAnalysis();
-</script>
-</body>
-</html>
