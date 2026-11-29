@@ -50,16 +50,4 @@ $$W = f(X_{\text{Cause}} \oplus Y_{\text{Mechanism}} \oplus [\alpha \cdot Z_{\te
 | `semantic_engine.py` | Zero-dependency Python CLI & interactive bilingual engine | المحرك البرمجي بلغة بايثون (يعمل بدون مكتبات خارجية) |
 | `README.md` | Bilingual project documentation & usage guide | الدليل التعريفي للمشروع وطريقة الاستخدام |
 | `LICENSE` | Open-source MIT License | رخصة الاستخدام مفتوحة المصدر |
-git clone https://github.com
-cd dual-semantic-engine
 
----
-
-### 🚀 التشغيل السريع عبر بايثون | Quick Start (Python)
-
-```bash
-
-
-# Interactive mode / الوضع التفاعلي
-python semantic_engine.py
-```
